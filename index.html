@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniPass | Secure Campus Authentication</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="auth-screen" class="auth-container">
+        <div class="glass-card">
+            <!-- Initial Login Multi-Choice -->
+            <div id="login-view">
+                <h1>UniPass</h1>
+                <p class="subtitle">Secure campus access for students & faculty.</p>
+
+                <div class="auth-options">
+                    <button class="auth-btn" onclick="startBiometric()">
+                        <i class="fa-solid fa-fingerprint"></i>
+                        <span>Fingerprint Login</span>
+                    </button>
+
+                    <button class="auth-btn" onclick="startFaceAuth()">
+                        <i class="fa-solid fa-face-smile"></i>
+                        <span>Face ID Login</span>
+                    </button>
+
+                    <button class="auth-btn" onclick="startPush()">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                        <span>Secure Push Notification</span>
+                    </button>
+
+                    <div style="border-top: 1px solid var(--glass-border); margin: 1.5rem 0;"></div>
+
+                    <button class="auth-btn" onclick="showView('password-login-view')">
+                        <i class="fa-solid fa-lock"></i>
+                        <span>Use Password Instead</span>
+                    </button>
+                </div>
+
+                <p class="auth-footer">
+                    New student? <a href="#" onclick="showView('signup-view')">Create an Account</a>
+                </p>
+            </div>
+
+            <!-- Password Login View -->
+            <div id="password-login-view" class="hidden">
+                <h1>Sign In</h1>
+                <p class="subtitle">Access your account with your password.</p>
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Campus Email</label>
+                        <input type="email" id="login-email" required placeholder="name@campus.edu">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="login-password" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="auth-btn btn-primary">Login</button>
+                </form>
+                <p class="auth-footer">
+                    <a href="#" onclick="showView('forgot-view')">Forgot password?</a><br>
+                    <a href="#" onclick="showView('login-view')">Back to options</a>
+                </p>
+            </div>
+
+            <!-- Sign Up View -->
+            <div id="signup-view" class="hidden">
+                <h1>Join UniPass</h1>
+                <p class="subtitle">Create your secure campus profile.</p>
+                <form onsubmit="handleSignup(event)">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="signup-name" required placeholder="Alex Johnson">
+                    </div>
+                    <div class="form-group">
+                        <label>Campus Email</label>
+                        <input type="email" id="signup-email" required placeholder="alex@campus.edu">
+                    </div>
+                    <div class="form-group">
+                        <label>Create Password</label>
+                        <input type="password" id="signup-password" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="auth-btn btn-primary">Create Account</button>
+                </form>
+                <p class="auth-footer">
+                    Already have an account? <a href="#" onclick="showView('password-login-view')">Login</a><br>
+                    <a href="#" onclick="showView('login-view')">Back to options</a>
+                </p>
+            </div>
+
+            <!-- Forgot Password View -->
+            <div id="forgot-view" class="hidden">
+                <h1>Reset Access</h1>
+                <p class="subtitle">We'll send a recovery link to your email.</p>
+                <form onsubmit="handleForgot(event)">
+                    <div class="form-group">
+                        <label>Campus Email</label>
+                        <input type="email" id="forgot-email" required placeholder="name@campus.edu">
+                    </div>
+                    <button type="submit" class="auth-btn btn-primary">Send Reset Link</button>
+                </form>
+                <p class="auth-footer">
+                    <a href="#" onclick="showView('password-login-view')">Back to Login</a>
+                </p>
+            </div>
+
+            <div id="feedback-area" class="hidden" style="margin-top: 2rem; text-align: center;">
+                <div id="status-icon" style="font-size: 3rem; margin-bottom: 1rem; color: var(--accent-blue);">
+                    <i class="fa-solid fa-circle-notch fa-spin"></i>
+                </div>
+                <p id="status-msg">Initiating secure session...</p>
+                <div
+                    style="position: relative; height: 4px; background: rgba(255,255,255,0.05); margin-top: 1rem; border-radius: 2px; overflow: hidden;">
+                    <div id="progress-bar" class="loading-bar"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="dashboard-screen" class="dashboard hidden">
+        <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem;">
+            <div>
+                <h1 style="font-size: 1.8rem;">Welcome, <span id="dashboard-name">Alex</span></h1>
+                <p style="color: var(--text-dim);">Student ID: #882910</p>
+            </div>
+            <button class="auth-btn" style="width: auto; padding: 0.5rem 1rem;" onclick="logout()">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </button>
+        </header>
+
+        <div class="card-grid">
+            <div class="glass-card" style="padding: 1.5rem; max-width: none;">
+                <h3 style="margin-bottom: 1rem;">Campus Portal</h3>
+                <p style="color: var(--text-dim); margin-bottom: 1rem;">Access your grades, schedules, and financial
+                    records.</p>
+                <span class="status-badge">Authenticated</span>
+            </div>
+            <div class="glass-card" style="padding: 1.5rem; max-width: none;">
+                <h3 style="margin-bottom: 1rem;">LMS & Collaboration</h3>
+                <p style="color: var(--text-dim); margin-bottom: 1rem;">Canvas, Teams, and Research Drive access.</p>
+                <span class="status-badge">Connected</span>
+            </div>
+            <div class="glass-card" style="padding: 1.5rem; max-width: none;">
+                <h3 style="margin-bottom: 1rem;">Library Services</h3>
+                <p style="color: var(--text-dim); margin-bottom: 1rem;">Digital archives and resource booking.</p>
+                <span class="status-badge">Active</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
